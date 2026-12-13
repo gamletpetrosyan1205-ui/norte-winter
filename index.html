@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10110f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NORTE Winter">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>NORTE — Winter Studio</title>
+  <style>
+    :root {
+      --bg:#10110f; --panel:#191a17; --panel2:#22231e; --text:#f4f0e5;
+      --muted:#aaa797; --red:#b83a32; --green:#294b38; --gold:#c7a86a;
+      --line:rgba(255,255,255,.09);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303126 0%,var(--bg) 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh}
+    button,input{font:inherit}
+    .app{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .brand{font-size:13px;letter-spacing:.28em;font-weight:700}
+    .edition{font-size:10px;color:var(--gold);letter-spacing:.16em;border:1px solid #6c5a37;border-radius:20px;padding:7px 10px}
+    .hero h1{font-size:34px;line-height:1.02;letter-spacing:-.045em;margin:0 0 8px}
+    .hero p{margin:0;color:var(--muted);font-size:13px}
+    .preview-wrap{margin:22px 0 18px;position:relative}
+    .preview{height:430px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(180deg,#172b25 0%,#243d2d 40%,#101a16 100%);border:1px solid rgba(255,255,255,.13);box-shadow:0 22px 60px #0008}
+    .preview:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#e7d8aa20,transparent 55%),linear-gradient(180deg,transparent 50%,#080d0bd9)}
+    .moon{position:absolute;width:72px;height:72px;border-radius:50%;background:#e8dfc7;right:54px;top:52px;box-shadow:0 0 48px #f4e9c055}
+    .mountain{position:absolute;bottom:0;left:-10%;width:120%;height:48%;background:#14251d;clip-path:polygon(0 60%,18% 20%,32% 55%,52% 8%,68% 50%,82% 18%,100% 58%,100% 100%,0 100%)}
+    .mountain.back{height:39%;background:#294533;opacity:.8;transform:translateY(-42px) scaleX(-1)}
+    .tree{position:absolute;bottom:0;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:112px solid #10251b;filter:drop-shadow(0 8px 8px #0005)}
+    .tree:before{content:"";position:absolute;left:-27px;top:38px;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:84px solid #183426}
+    .tree.t1{left:8%;transform:scale(.8);bottom:7px}.tree.t2{right:7%;transform:scale(1.15);bottom:0}
+    .tree.t3{left:34%;transform:scale(.55);bottom:-7px}
+    .star{position:absolute;top:26px;left:25px;color:#e6d3a5;font-size:12px;letter-spacing:.3em}
+    .locktime{position:absolute;top:92px;left:0;right:0;text-align:center;text-shadow:0 3px 20px #0008}
+    .locktime .time{font-size:58px;font-weight:250;letter-spacing:-.06em}
+    .locktime .date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f4ead6}
+    .greeting{position:absolute;bottom:28px;left:20px;right:20px;text-align:center;font-size:12px;letter-spacing:.2em;color:#e7ddc6;text-transform:uppercase}
+    #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .preview-label{position:absolute;top:12px;left:14px;font-size:9px;letter-spacing:.17em;color:#fff9;background:#0005;padding:7px 9px;border-radius:20px;backdrop-filter:blur(8px)}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    button{border:0;border-radius:14px;padding:14px 12px;font-weight:650;cursor:pointer}
+    .primary{background:var(--gold);color:#17150f}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    .tabs{display:flex;gap:7px;background:#171814;padding:5px;border-radius:15px;margin-bottom:14px}
+    .tab{flex:1;background:transparent;color:var(--muted);padding:11px 5px;font-size:12px;border-radius:11px}
+    .tab.active{background:#343126;color:#f3e5c4}
+    .panel{background:linear-gradient(145deg,#1c1d19,#151612);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:12px}
+    .panel h2{font-size:15px;margin:0 0 4px}.hint{font-size:11px;color:var(--muted);margin:0 0 17px}
+    .control{margin:15px 0}.control-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}
+    .control-head span:last-child{color:var(--gold);font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;accent-color:var(--gold)}
+    .switchrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 0}
+    .switch{appearance:none;width:42px;height:25px;border-radius:20px;background:#494a43;position:relative;outline:none;transition:.2s}
+    .switch:checked{background:var(--green)}.switch:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.switch:checked:before{left:20px}
+    .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .preset{padding:12px 5px;background:#25261f;border:1px solid var(--line);color:#eee5d2;font-size:11px}
+    .preset.selected{border-color:var(--gold);background:#393326}
+    .swatches{display:flex;gap:10px}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff44}
+    .swatch.active{outline:2px solid var(--gold);outline-offset:3px}
+    .note{font-size:11px;line-height:1.5;color:var(--muted);padding:2px 3px 12px}
+    .hidden{display:none}
+    footer{text-align:center;color:#77766d;font-size:10px;letter-spacing:.12em;padding:12px}
+    @media(max-width:380px){.preview{height:390px}.hero h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand">NORTE / STUDIO</div><div class="edition">WINTER 2026</div></header>
+  <section class="hero"><h1>Your own<br>Christmas mood.</h1><p>Собери зимний экран под себя.</p></section>
+  <div class="preview-wrap">
+    <div class="preview" id="preview">
+      <div class="moon"></div><div class="star">✦　✧　✦</div>
+      <div class="locktime"><div class="time" id="clock">09:41</div><div class="date" id="date">SATURDAY, DECEMBER 12</div></div>
+      <div class="mountain back"></div><div class="mountain"></div>
+      <div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div>
+      <div class="greeting" id="greeting">Merry Christmas · 2026</div>
+      <canvas id="snow"></canvas>
+      <div class="preview-label">LIVE PREVIEW</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="exportBtn">↓ Export wallpaper</button>
+    <button class="secondary" id="randomBtn">✦ Surprise me</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="snowtab">Snow</button>
+    <button class="tab" data-tab="scenetab">Scene</button>
+    <button class="tab" data-tab="infotab">iPhone</button>
+  </div>
+  <section class="panel" id="snowtab">
+    <h2>Snow engine</h2><p class="hint">Настрой снег в предпросмотре и на экспортируемых обоях.</p>
+    <div class="switchrow">Snowfall <input class="switch" id="snowToggle" type="checkbox" checked></div>
+    <div class="control"><div class="control-head"><label for="density">Density</label><span id="densityVal">75%</span></div><input id="density" type="range" min="10" max="100" value="75"></div>
+    <div class="control"><div class="control-head"><label for="speed">Fall speed</label><span id="speedVal">5</span></div><input id="speed" type="range" min="1" max="10" value="5"></div>
+    <div class="control"><div class="control-head"><label for="size">Flake size</label><span id="sizeVal">3</span></div><input id="size" type="range" min="1" max="6" value="3"></div>
+  </section>
+  <section class="panel hidden" id="scenetab">
+    <h2>Christmas scene</h2><p class="hint">Выбери настроение и подпись на экране.</p>
+    <div class="presets">
+      <button class="preset selected" data-greeting="Merry Christmas · 2026">Classic</button>
+      <button class="preset" data-greeting="Let it snow">Let it snow</button>
+      <button class="preset" data-greeting="Home for the holidays">Cozy night</button>
+    </div>
+    <div class="control"><div class="control-head"><label for="message">Your caption</label><span>EDIT</span></div><input id="message" maxlength="34" value="Merry Christmas · 2026" style="width:100%;background:#25261f;border:1px solid var(--line);border-radius:10px;padding:12px;color:white"></div>
+    <div class="control"><div class="control-head"><label>Accent color</label><span>CLASSIC</span></div><div class="swatches"><button class="swatch active" data-accent="#c7a86a" style="background:#c7a86a"></button><button class="swatch" data-accent="#b83a32" style="background:#b83a32"></button><button class="swatch" data-accent="#668b70" style="background:#668b70"></button></div></div>
+  </section>
+  <section class="panel hidden" id="infotab">
+    <h2>Make it your iPhone</h2><p class="hint">Первая версия — генератор обоев с живым предпросмотром.</p>
+    <div class="note">1. Нажми Export wallpaper и сохрани PNG в Фото.<br>2. Открой изображение → Поделиться → Использовать как обои.<br>3. Для иконок iOS используй «Команды» → «Открыть приложение» → «Добавить на экран Домой».</div>
+    <div class="note">PWA можно установить через Safari: Поделиться → На экран «Домой». Для установки нужен сайт по HTTPS. Само PWA не может заменить системные иконки или постоянно рисовать снег поверх рабочего стола.</div>
+  </section>
+  <footer>NORTE WINTER STUDIO · VERSION 1.0</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const canvas=$("#snow"), ctx=canvas.getContext("2d");
+let flakes=[], w=0,h=0, raf;
+function resize(){const r=$("#preview").getBoundingClientRect();w=canvas.width=Math.round(r.width*devicePixelRatio);h=canvas.height=Math.round(r.height*devicePixelRatio);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);makeFlakes()}
+function makeFlakes(){const count=+$("#density").value;flakes=Array.from({length:Math.round(count*1.35)},()=>({x:Math.random()*w/devicePixelRatio,y:Math.random()*h/devicePixelRatio,r:.5+Math.random()*+$("#size").value*.55,v:.5+Math.random()*+$("#speed").value*.28,drift:(Math.random()-.5)*.8,a:.35+Math.random()*.6}))}
+function draw(){ctx.clearRect(0,0,w,h);if($("#snowToggle").checked){for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,255,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.drift;if(f.y>h/devicePixelRatio+5){f.y=-5;f.x=Math.random()*w/devicePixelRatio}if(f.x>w/devicePixelRatio+5)f.x=-5;if(f.x< -5)f.x=w/devicePixelRatio+5}}raf=requestAnimationFrame(draw)}
+function updateClock(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});$("#date").textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}).toUpperCase()}
+updateClock();setInterval(updateClock,15000);resize();draw();addEventListener("resize",resize);
+["density","speed","size"].forEach(id=>$("#"+id).addEventListener("input",e=>{$("#"+id+"Val").textContent=e.target.value+(id==="density"?"%":"");makeFlakes()}));
+$("#snowToggle").addEventListener("change",()=>{if(!$("#snowToggle").checked)ctx.clearRect(0,0,w,h)});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");["snowtab","scenetab","infotab"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab))});
+$("#message").addEventListener("input",e=>$("#greeting").textContent=e.target.value||" ");
+document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{$("#message").value=b.dataset.greeting;$("#greeting").textContent=b.dataset.greeting;document.querySelectorAll(".preset").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
+document.querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.documentElement.style.setProperty("--gold",b.dataset.accent)});
+$("#randomBtn").onclick=()=>{const presets=["Merry Christmas · 2026","Let it snow","Winter is magic","Home for the holidays"];const s=presets[Math.floor(Math.random()*presets.length)];$("#message").value=s;$("#greeting").textContent=s;$("#density").value=35+Math.floor(Math.random()*65);$("#density").dispatchEvent(new Event("input"));$("#speed").value=2+Math.floor(Math.random()*7);$("#speed").dispatchEvent(new Event("input"))};
+$("#exportBtn").onclick=()=>{
+ const W=1170,H=2532,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#172b25");grad.addColorStop(.48,"#294533");grad.addColorStop(1,"#101a16");g.fillStyle=grad;g.fillRect(0,0,W,H);
+ const moon=g.createRadialGradient(860,410,20,860,410,190);moon.addColorStop(0,"#f0e6ca");moon.addColorStop(.35,"#e8dfc7");moon.addColorStop(1,"#e8dfc700");g.fillStyle=moon;g.beginPath();g.arc(860,410,190,0,Math.PI*2);g.fill();
+ function ridge(points,color){g.beginPath();g.moveTo(points[0][0],points[0][1]);points.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.closePath();g.fillStyle=color;g.fill()}
+ ridge([[0,1660],[210,1200],[420,1640],[660,1060],[880,1580],[1030,1240],[1170,1600],[1170,2532],[0,2532]],"#294533");
+ ridge([[0,1870],[260,1450],[430,1810],[650,1390],[860,1790],[1040,1450],[1170,1810],[1170,2532],[0,2532]],"#14251d");
+ function tree(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle="#10251b";for(let i=0;i<3;i++){g.beginPath();g.moveTo(0,-390+i*105);g.lineTo(-145,-120+i*105);g.lineTo(145,-120+i*105);g.closePath();g.fill()}g.fillStyle="#5c4027";g.fillRect(-18,-105,36,105);g.restore()}
+ tree(170,2300,.9);tree(990,2370,1.3);tree(500,2420,.65);
+ g.textAlign="center";g.fillStyle="#f4ead6";g.font="500 46px -apple-system,Arial";g.fillText(new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}).toUpperCase(),W/2,710);
+ g.fillStyle="#fffaf0";g.font="200 190px -apple-system,Arial";g.fillText($("#clock").textContent,W/2,625);
+ g.fillStyle="#e7ddc6";g.font="500 34px -apple-system,Arial";g.fillText($("#greeting").textContent,W/2,2390);
+ if($("#snowToggle").checked){for(let i=0;i<+$("#density").value*3;i++){const x=Math.random()*W,y=Math.random()*H,r=1+Math.random()*+$("#size").value*1.7;g.beginPath();g.fillStyle=`rgba(255,255,255,${.25+Math.random()*.65})`;g.arc(x,y,r,0,Math.PI*2);g.fill()}}
+ c.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="norte-winter-wallpaper.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)},"image/png")
+};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
